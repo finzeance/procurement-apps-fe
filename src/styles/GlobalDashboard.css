@@ -1,0 +1,267 @@
+/* 🌐 src/styles/global.css */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+/* 🎨 Variabel warna & tema */
+:root {
+    --bni-green: #009b4c;
+    --bni-green-dark: #007a3a;
+    --bni-orange: #ff6600;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --muted: #6b7280;
+    --radius: 10px;
+    --transition: 0.25s ease;
+}
+
+/* 🌍 Global reset & font */
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f9fafb;
+    color: #111827;
+    line-height: 1.5;
+}
+
+/* 💳 Card umum */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    transition: all var(--transition);
+}
+
+.card:hover {
+    box-shadow: 0 10px 24px rgba(0, 155, 76, 0.2);
+    transform: translateY(-2px);
+}
+
+/* 🧾 Form & input umum */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.2rem;
+}
+
+label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    background: #fff;
+    transition: border var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--bni-green);
+    box-shadow: 0 0 0 3px rgba(0, 155, 76, 0.15);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* ⚙️ Action button area */
+.actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+/* 🔘 Button style */
+button {
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background var(--transition), transform 0.2s ease;
+    min-width: 110px;
+}
+
+button[type="submit"] {
+    background: linear-gradient(90deg, var(--bni-green), var(--bni-green-dark));
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 155, 76, 0.25);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, var(--bni-green-dark), #005f2b);
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+button.secondary:hover {
+    background: #e5e7eb;
+}
+
+/* 📱 Responsif untuk form */
+@media (max-width: 720px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .card {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+}
+
+/* =============================
+   🌐 DASHBOARD FIXED LAYOUT
+============================= */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f9fafb;
+}
+
+/* Sidebar tetap (fixed) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 240px;
+    background-color: var(--bni-green);
+    transition: all 0.3s ease;
+    overflow-y: auto;
+    z-index: 999;
+}
+
+.sidebar.collapsed {
+    width: 80px;
+}
+
+/* Sidebar header */
+.sidebar h4 {
+    font-size: 18px;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+/* Link navigasi di sidebar */
+.sidebar .nav-item {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0.97);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar .nav-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar .nav-item.active {
+    background: var(--bni-green-dark);
+}
+
+/* Main content area */
+.main-content {
+    flex-grow: 1;
+    width: 100%;
+    margin-left: 240px;
+    transition: all 0.3s ease;
+}
+
+.main-content.collapsed {
+    margin-left: 80px;
+}
+
+/* Area isi halaman */
+.content-area {
+    padding: 20px;
+    margin-top: 60px;
+    /* tidak ketutup header */
+}
+
+/* Navbar (header) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 240px;
+    right: 0;
+    height: 60px;
+    z-index: 998;
+    transition: left 0.3s ease;
+}
+
+.main-content.collapsed .navbar {
+    left: 80px;
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -100%;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main-content,
+    .main-content.collapsed {
+        margin-left: 0;
+    }
+
+    .navbar {
+        left: 0;
+    }
+
+    .content-area {
+        margin-top: 70px;
+    }
+
+
+}
+
+@keyframes clickFlash {
+    0% {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    100% {
+        background: transparent;
+    }
+}
+
+.sidebar .nav-item.flash {
+    animation: clickFlash 0.5s ease-out;
+}

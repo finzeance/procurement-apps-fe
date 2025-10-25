@@ -111,11 +111,18 @@
     text-decoration: underline;
 }
 
-/* Animasi */
+.error-message {
+    color: #e63946;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    text-align: left;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(-4px);
     }
 
     to {

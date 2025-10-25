@@ -51,17 +51,17 @@ const Login = () => {
             navigate("/dashboard", { replace: true });
         } catch (err) {
             const backendMessage = err.response?.data?.message || "";
-            let errorMessage = "Terjadi kesalahan. Silahkan coba lagi beberapa saat.";
+            let msg = "Terjadi kesalahan. Silahkan coba lagi beberapa saat.";
 
             if (backendMessage.includes("Username atau password salah")) {
-                errorMessage = "Username atau password salah!";
+                msg = "Username atau password salah!";
             } else if (backendMessage.includes("diblokir")) {
-                errorMessage = "Akun anda telah terblokir. Silahkan hubungi admin!";
+                msg = "Akun anda telah terblokir. Silahkan hubungi admin!";
             } else if (backendMessage.includes("setelah beberapa saat")) {
-                errorMessage = "Login anda dibatasi, silahkan coba lagi beberapa saat.";
+                msg = "Login anda dibatasi, silahkan coba lagi beberapa saat.";
             }
 
-            setErrorMessage(errorMessage);
+            setErrorMessage(msg);
 
             notifications.show({
                 title: "Login gagal",

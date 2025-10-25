@@ -8,6 +8,7 @@ export default function LoginUI({
   onUsernameChange,
   onPasswordChange,
   onSubmit,
+  errorMessage, // 🆕 terima pesan error dari parent
 }) {
   return (
     <div className="login-page">
@@ -38,6 +39,11 @@ export default function LoginUI({
               required
             />
           </div>
+
+          {/* 🟥 Teks error merah di bawah form */}
+          {errorMessage && (
+            <p className="error-message">{errorMessage}</p>
+          )}
 
           <button type="submit" disabled={loading}>
             {loading ? "Memproses..." : "Masuk"}

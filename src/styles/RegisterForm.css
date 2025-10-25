@@ -1,0 +1,119 @@
+.register-wrapper {
+    padding: 1rem;
+    /* beri jarak dari sidebar/header */
+    display: block;
+    /* jangan flex/center */
+    width: 100%;
+}
+
+.register-card {
+    background: var(--card);
+    /* ikut global dashboard */
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    /* lebar penuh content-area */
+    max-width: none;
+    /* hapus batas max-width */
+    padding: 2rem;
+    transition: all var(--transition);
+}
+
+.register-card h1 {
+    color: var(--bni-green);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.note {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 4px;
+}
+
+input,
+select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--bni-green);
+    box-shadow: 0 0 0 3px rgba(0, 155, 76, 0.15);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+button {
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background var(--transition), transform 0.2s ease;
+    min-width: 110px;
+}
+
+button[type="submit"] {
+    background: linear-gradient(90deg, var(--bni-green), var(--bni-green-dark));
+    color: #fff;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, var(--bni-green-dark), #005f2b);
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+button.secondary:hover {
+    background: #e5e7eb;
+}
+
+@media (max-width: 768px) {
+    .register-wrapper {
+        padding: 1rem;
+    }
+
+    .register-card {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    button {
+        width: 100%;
+    }
+}
