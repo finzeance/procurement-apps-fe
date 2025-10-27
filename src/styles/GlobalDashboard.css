@@ -197,6 +197,7 @@ button.secondary:hover {
     flex-grow: 1;
     width: 100%;
     margin-left: 240px;
+    margin-top: -70px;
     transition: all 0.3s ease;
 }
 
@@ -206,6 +207,7 @@ button.secondary:hover {
 
 /* Area isi halaman */
 .content-area {
+    background-color: #f8f9fa;
     padding: 20px;
     margin-top: 60px;
     /* tidak ketutup header */
@@ -229,11 +231,13 @@ button.secondary:hover {
 /* Responsif untuk mobile */
 @media (max-width: 768px) {
     .sidebar {
+        position: fixed;
         left: -100%;
+        transform: translateX();
     }
 
     .sidebar.open {
-        left: 0;
+        transform: translateX();
     }
 
     .main-content,
